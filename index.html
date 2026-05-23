@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camil Petrescu - Universul Literar și Filosofic</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a252f;
+            --secondary-color: #7f8c8d;
+            --accent-color: #c0392b;
+            --light-bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.8;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 1.6rem;
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: #bdc3c7;
+            font-size: 1.05rem;
+            padding: 0.5rem 1.2rem;
+            margin-left: 0.5rem;
+            cursor: pointer;
+            font-family: sans-serif;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav button:hover, nav button.active {
+            color: white;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        nav button .material-icons {
+            font-size: 18px;
+        }
+
+        main {
+            flex: 1;
+            max-width: 1100px;
+            width: 100%;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            color: var(--accent-color);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+            font-size: 1.1rem;
+        }
+
+        .author-img {
+            float: left;
+            margin: 0 2rem 1.5rem 0;
+            width: 280px;
+            height: auto;
+            border-radius: 6px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            border: 4px solid white;
+        }
+
+        .clearfix::after {
+            content: "";
+            clear: both;
+            display: table;
+        }
+
+        .biography-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .biography-section h4 {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-family: sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .quote {
+            font-style: italic;
+            border-left: 5px solid var(--accent-color);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            background: #f1f2f6;
+            font-size: 1.15rem;
+        }
+
+        .card-list {
+            list-style: none;
+        }
+
+        .card-item {
+            background: var(--card-bg);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 6px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .meta-info {
+            font-family: sans-serif;
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        footer {
+            background-color: var(--primary-color);
+            color: #bdc3c7;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.95rem;
+            font-family: sans-serif;
+            margin-top: auto;
+            border-top: 3px solid var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Camil Petrescu | Monografie</h1>
+        <nav>
+            <button onclick="navigateTo('acasa')" id="btn-acasa" class="active">
+                <i class="material-icons">home</i> Acasa
+            </button>
+            <button onclick="navigateTo('opere')" id="btn-opere">
+                <i class="material-icons">book</i> Opere
+            </button>
+            <button onclick="navigateTo('curiozitati')" id="btn-curiozitati">
+                <i class="material-icons">lightbulb</i> Curiozitati
+            </button>
+            <button onclick="navigateTo('eseuri')" id="btn-eseuri">
+                <i class="material-icons">description</i> Eseuri
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        
+        <section id="acasa" class="page active clearfix">
+            <h2>Biografia lui Camil Petrescu (1894 - 1957)</h2>
+            
+            <div class="biography-section">
+                <h4>Copilăria și primii ani de formare</h4>
+                <img src="https://mnlr.ro/wp-content/uploads/2020/04/Camil-Petrescu-la-masa-de-scris_bun-1600x1227.jpg" alt="Camil Petrescu la masa de scris" class="author-img">
+                <p>Camil Petrescu s-a născut la 22 aprilie 1894 în București. Destinul său a fost marcat de timpuriu de dramatism: tatăl său, Camil Petrescu, a murit înainte de nașterea scriitorului, iar mama sa, Ana Keller Petrescu, s-a stins din viață la scurt timp după aceea. A fost crescut de o doică din mahalaua Moșilor și, ulterior, de subcomisarul de poliție Tudor Popescu. În ciuda lipsurilor materiale, datoria intelectuală îl împinge spre studii de elită, urmând Colegiul Național „Sfântul Sava” și ulterior Facultatea de Filosofie și Litere din București, unde își ia licența cu calificativul „magna cum laude”.</p>
+            </div>
+
+            <div class="biography-section">
+                <p>Prin scrierile și abordările sale literare, Camil Petrescu impune un tip cu totul nou de intelectual în peisajul cultural autohton. Acesta se definește ca un spirit hipersensibil, profund reflexiv și de o inflexibilitate morală absolută, aflat în permanent și inevitabil conflict cu o societate mediocră, pragmatică și mercantilă în care refuză cu încăpățânare să își găsească locul sau să facă compromisuri avantajoase.</p>
+            </div>
+
+            <div class="quote" style="clear: both;">
+                „Câtă luciditate, atâta conștiință, câtă conștiință, atâta pasiune și deci atâta dramă.” <br>&mdash; Camil Petrescu, Versuri
+            </div>
+
+            <div class="biography-section">
+                <h4>Experiența Mutilantă a Războiului</h4>
+                <p>În anul 1916, este mobilizat și trimis pe frontul Primului Război Mondial. Participă direct la luptele din Transilvania și de pe Valea Prahovei. În timpul unui bombardament german, își pierde parțial auzul, un handicap care îl va chinui toată viața și îi va accentua izolarea reflexivă. În 1917, cade prizonier și este trimis în lagărul de la Sapron, în Ungaria. Eliberat în 1918, revine în țară purtând în suflet trauma realității crude a frontului, demitizând complet conceptul clasic de „război eroic”. Această experiență va deveni nucleul constitutiv al romanului său de debut.</p>
+            </div>
+
+            <div class="biography-section">
+                <h4>Maturitatea și Activitatea Culturală</h4>
+                <p>În perioada interbelică, devine o prezență efervescentă în peisajul cultural românesc. Frecventează cenaclul „Sburătorul” condus de Eugen Lovinescu, cel care îi va sprijini orientarea modernistă. Își începe cariera didactică la Timișoara, colaborează cu reviste de prestigioiu și editează el însuși publicații precum „Săptămâna muncii intelectuale” și „Tinerimea română”. În 1947, este numit director al Teatrului Național din București, iar ulterior devine membru titular al Academiei Române (1948).</p>
+                <p>S-a stins din viață la 14 mai 1957 în București, lăsând în urmă o operă care a smuls literatura română din tiparele idilice sau semănătoriste, ancorând-o definitiv în modernitatea europeană.</p>
+            </div>
+        </section>
+
+        <section id="opere" class="page">
+            <h2>Opere Antologice</h2>
+            <p>Camil Petrescu a restructurat din temelii proza românească, axându-se pe autenticitate, substanțialitate și pe drama intelectualului absolut, care refuză orice compromis moral.</p>
+            
+            <ul class="card-list">
+                <li class="card-item">
+                    <h3>Ultima noapte de dragoste, întâia noapte de război</h3>
+                    <div class="meta-info">Anul apariției: 1930 | Gen: Roman psihologic / Modernist</div>
+                    <p>Romanul este structurat în două părți aparent distincte, dar unite de conștiința unică a protagonistului, Ștefan Gheorghidiu. Prima parte reprezintă o retrospectivă analitică a căsniciei cu Ela, degradată treptat din cauza unei moșteniri financiare care scoate la iveală meschinăria societății burgheze. Partea a doua descrie experiența directă de pe front, unde individul se confruntă cu moartea absurdă și colectivă, eveniment care eclipsează și rezolvă definitiv drama personală a geloziei.</p>
+                </li>
+
+                <li class="card-item">
+                    <h3>Patul lui Procust</h3>
+                    <div class="meta-info">Anul apariției: 1933 | Gen: Roman al autenticității</div>
+                    <p>Considerat radical din punct de vedere formal, romanul folosește tehnica dosarului de existențe și a perspectivei multiple. Prin intermediul scrisorilor doamnei T. și al jurnalului lui Ladima, intercalate cu adnotările și notele de subsol ale autorului-personaj, este radiografiată nepotrivirea organică dintre aspirațiile idealiste și rigiditatea limitativă a societății (metafora patului procustian). Iubirea devine aici un spațiu al neînțelegerii absolute.</p>
+                </li>
+
+                <li class="card-item">
+                    <h3>Jocul ielelor</h3>
+                    <div class="meta-info">Anul apariției: 1947 (scrisă în 1916) | Gen: Dramă de idei</div>
+                    <p>Piesa de teatru îl are în centru pe Gelu Ruscanu, un jurnalist idealist care deține o scrisoare ce poate distruge cariera ministrului Justiției. Ruscanu trăiește cu iluzia că dreptatea trebuie să fie absolută și aplicabilă oricând, indiferent de consecințele umane. Conflictul dramatic se naște din coliziunea utopiei sale cu realitatea politică pragmatică și cinică.</p>
+                </li>
+
+                <li class="card-item">
+                    <h3>Danton</h3>
+                    <div class="meta-info">Anul apariției: 1931 | Gen: Dramă istorică</div>
+                    <p>O reconstituire grandioasă a Revoluției Franceze în care Camil Petrescu nu urmărește doar faptele istorice, ci psihologia maselor și alienarea liderilor politici prinși în mecanismul necruțător al istoriei. Georges Danton este văzut ca un titan strivit de propria sa creație revoluționară.</p>
+                </li>
+            </ul>
+        </section>
+
+        <section id="curiozitati" class="page">
+            <h2>Curiozități din Culisele Vieții</h2>
+            <p>Dincolo de sobrietatea textelor sale filosofice, Camil Petrescu a avut o personalitate complexă, marcată de excentricități, pasiuni neașteptate și rigori de nezdruncinat.</p>
+            
+            <ul class="card-list">
+                <li class="card-item">
+                    <h3>Cronicarul sportiv și pasiunea pentru fotbal</h3>
+                    <p>Spre surprinderea contemporanilor săi care îl priveau ca pe un filosof retras, Camil Petrescu a fost un fin analist al sportului-rege. A fost printre primii teoreticieni români ai tacticii fotbalistice, scriind cronici detaliate în care compara așezarea în teren a jucătorilor cu strategiile militare de pe front sau cu rigoarea matematică.</p>
+                </li>
+
+                <li class="card-item">
+                    <h3>Fobia de zgomot și aparatul acustic</h3>
+                    <p>Surzenia parțială provocată de război i-a transformat viața într-un calvar cotidian. Purta un aparat acustic masiv și primitiv pentru acea epocă, pe care îl oprea ostentativ în timpul discuțiilor dacă interlocutorul i se părea plictisitor sau limitat intelectual. Zgomotele orașului îi provocau crize severe de nervi.</p>
+                </li>
+
+                <li class="card-item">
+                    <h3>Obsesia pentru corectitudinea tipografică</h3>
+                    <p>Scriitorul era un coșmar pentru tipografi. Corecta șpalturile (probele de tipar) de zeci de ori, adăugând modificări până în ultimul moment înainte ca mașinile de printat să pornească. Stilul său cu note de subsol uriașe din „Patul lui Procust” a necesitat o muncă tehnică titanică din partea editurilor, autorul supravegheind personal așezarea în pagină.</p>
+                </li>
+
+                <li class="card-item">
+                    <h3>Polemicile vehemente și duelul ratat</h3>
+                    <p>Era o fire extrem de orgolioasă și susceptibilă. Nu suporta criticile literare negative și răspundea adesea prin articole lungi și tăioase. La un moment dat, din cauza unei neînțelegeri literare profunde legate de conceptul de onoare, l-a provocat la duel pe un alt intelectual al vremii, conflictul fiind stins doar prin intervenția diplomatică a prietenilor comuni.</p>
+                </li>
+            </ul>
+        </section>
+
+        <section id="eseuri" class="page">
+            <h2>Eseuri și Doctrine Literare</h2>
+            <p>Camil Petrescu nu a fost doar un creator de ficțiune, ci și un teoretician de calibru. El a pus bazele teoretice ale romanului modern în spațiul cultural românesc prin eseuri fundamentale.</p>
+            
+            <div class="card-item">
+                <h3>Noua structură și opera lui Marcel Proust (1933)</h3>
+                <p>Acesta este textul-manifest prin care scriitorul își justifică estetica. Petrescu respinge formula romanului tradițional de tip balzacian (obiectiv, cu narator omniscient), considerând-o falsă și depășită. El argumentează că singura realitate care poate fi descrisă cu onestitate este propria conștiință. De la Marcel Proust preia tehnica fluxului de conștiință și memoria involuntară, adaptându-le însă unei structuri mult mai analitice și lucide.</p>
+            </div>
+
+            <div class="card-item">
+                <h3>Teoria Substanțialismului în Filozofie</h3>
+                <p>În lucrarea sa de doctorat în filosofie, intitulată <em>„Husserl – o introducere în fenomenologie”</em>, dar și în eseul monumental <em>„Doctrina substanței”</em>, Camil Petrescu a încercat să construiască un sistem filosofic propriu. El contesta idealismul abstract și milita pentru o cunoaștere bazată pe esența concretă a lucrurilor, pe ceea ce este „substanțial” în experiența umană, filosofie transpusă vizibil în romanele sale prin setea de adevăr a personajelor.</p>
+            </div>
+
+            <div class="card-item">
+                <h3>Teza Noootropiei și a Intelectualismului Pur</h3>
+                <p>În eseurile sale despre teatru și societate, scriitorul definește „nootropia” drept o orientare a spiritului către absolut și cunoaștere pură. Personajele sale (Ștefan Gheorghidiu, Gelu Ruscanu, Pietro Gralla) sunt studii de caz eseistice despre ce se întâmplă atunci când un individ refuză să accepte realitatea empirică, încercând să trăiască exclusiv în lumea ideilor absolute. Rezultatul este, invariabil, eșecul existențial și izolarea.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Copyright ANita ALexandru Nicolae - Toate drepturile rezervate &copy; 2026</p>
+    </footer>
+
+    <script>
+        function navigateTo(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+
+            const buttons = document.querySelectorAll('nav button');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+
+            const activeButton = document.getElementById(`btn-${pageId}`);
+            if (activeButton) {
+                activeButton.classList.add('active');
+            }
+            
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+    </script>
+</body>
+</html>
